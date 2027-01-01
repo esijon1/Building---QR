@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>شناسنامه ساختمان | بارکدخوان پروژه</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Vazirmatn, IRANSans, Tahoma, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 32px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 20px 18px 26px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .scanner-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      direction: ltr;
+      text-align: center;
+      background: var(--surface-soft);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-row input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .search-row button {
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .demo-chips {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      direction: ltr;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .chip:hover,
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    #cameraBox {
+      display: none;
+      margin-top: 12px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #020617;
+      aspect-ratio: 4 / 3;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scan-frame {
+      position: absolute;
+      inset: 18% 12%;
+      border: 2.5px solid #2dd4bf;
+      border-radius: 14px;
+      box-shadow: 0 0 0 999px rgba(2, 6, 23, 0.48);
+      pointer-events: none;
+    }
+
+    .scan-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #fff;
+      font-size: 0.78rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .status-msg.info {
+      display: block;
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .project-code {
+      font-size: 0.8rem;
+      color: var(--muted);
+      direction: ltr;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-active {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .badge-done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #14b8a6);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .spec-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .spec-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eng-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eng-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .eng-role {
+      font-size: 0.74rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .eng-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .eng-license {
+      font-size: 0.74rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .barcode-box {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .barcode-box svg {
+      max-width: 240px;
+      width: 100%;
+      height: 56px;
+    }
+
+    .address-box {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .demo-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3" />
+          </svg>
+        </div>
+        <div>
+          <h1>شناسنامه ساختمان</h1>
+          <p>اسکن بارکد و مشاهده اطلاعات فنی پروژه</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="openAddModalBtn" type="button">+ پروژه جدید</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="scanner-actions">
+        <button class="btn btn-primary" id="startScanBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2M3 12h18" />
+          </svg>
+          اسکن با دوربین
+        </button>
+        <button class="btn btn-danger" id="stopScanBtn" type="button" style="display:none;">توقف دوربین</button>
+      </div>
+
+      <div class="search-row">
+        <input id="codeInput" type="text" placeholder="PRJ-1405-001" aria-label="کد بارکد پروژه" />
+        <button id="lookupBtn" type="button">جستجو</button>
+      </div>
+
+      <div class="demo-chips" id="demoChips">
+        <span class="demo-label">کدهای نمونه:</span>
+      </div>
+
+      <div id="cameraBox">
+        <video id="cameraVideo" playsinline muted></video>
+        <div class="scan-frame"></div>
+        <div class="scan-hint">بارکد یا QR پروژه را داخل کادر قرار دهید</div>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </section>
+
+    <section class="card" id="resultCard"></section>
+
+    <p class="demo-note">داده‌های اولیه صرفاً نمونه تستی هستند و اطلاعات آفلاین روی حافظه گوشی ذخیره می‌شوند.</p>
+  </main>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h2>ثبت پروژه جدید (ذخیره محلی)</h2>
+      <form id="addProjectForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fCode">کد بارکد پروژه</label>
+            <input id="fCode" required placeholder="PRJ-1405-004" style="direction:ltr;" />
+          </div>
+          <div class="form-group">
+            <label for="fStatus">وضعیت</label>
+            <select id="fStatus">
+              <option value="در حال اجرا">در حال اجرا</option>
+              <option value="تکمیل‌شده">تکمیل‌شده</option>
+              <option value="مراحل ابتدایی">مراحل ابتدایی</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="fName">نام پروژه</label>
+            <input id="fName" required placeholder="مثلاً: ساختمان مسکونی بهار" />
+          </div>
+          <div class="form-group">
+            <label for="fFloors">تعداد طبقات روی زمین</label>
+            <input id="fFloors" type="number" min="1" required value="5" />
+          </div>
+          <div class="form-group">
+            <label for="fBasement">تعداد زیرزمین</label>
+            <input id="fBasement" type="number" min="0" required value="1" />
+          </div>
+          <div class="form-group">
+            <label for="fArea">زیربنا (متر مربع)</label>
+            <input id="fArea" type="number" min="10" required value="1250" />
+          </div>
+          <div class="form-group">
+            <label for="fProgress">پیشرفت فیزیکی (درصد)</label>
+            <input id="fProgress" type="number" min="0" max="100" required value="40" />
+          </div>
+          <div class="form-group">
+            <label for="fStructure">نوع سازه</label>
+            <input id="fStructure" required value="بتنی (قاب خمشی)" />
+          </div>
+          <div class="form-group">
+            <label for="fUsage">کاربری</label>
+            <input id="fUsage" required value="مسکونی" />
+          </div>
+          <div class="form-group">
+            <label for="fArchitect">مهندس طراح معماری</label>
+            <input id="fArchitect" required placeholder="نام مهندس" />
+          </div>
+          <div class="form-group">
+            <label for="fSupervisor">مهندس ناظر هماهنگ‌کننده</label>
+            <input id="fSupervisor" required placeholder="نام مهندس" />
+          </div>
+          <div class="form-group full">
+            <label for="fBuilder">مجری ذی‌صلاح</label>
+            <input id="fBuilder" required placeholder="نام شرکت یا مجری" />
+          </div>
+          <div class="form-group full">
+            <label for="fAddress">آدرس پروژه</label>
+            <input id="fAddress" required placeholder="شهر، خیابان، پلاک" />
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-primary" type="submit">ذخیره و نمایش</button>
+          <button class="btn btn-secondary" id="closeAddModalBtn" type="button">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'building_qr_projects_v1';
+
+    const DEFAULT_PROJECTS = [
+      {
+        code: 'PRJ-1405-001',
+        name: 'برج مسکونی گلستان (نمونه)',
+        permitNo: '1404/28914',
+        status: 'در حال اجرا',
+        progress: 68,
+        floors: 12,
+        basement: 3,
+        units: 44,
+        parking: 52,
+        area: 8650,
+        usage: 'مسکونی',
+        structure: 'اسکلت بتنی با دیوار برشی',
+        startDate: '۱۴۰۴/۰۲/۱۵',
+        endDate: '۱۴۰۶/۰۸/۳۰',
+        plaque: '۴۱۵ / ۱۲ فرعی',
+        address: 'بلوار ساحلی، خیابان گلستان، پلاک ۱۸',
+        engineers: [
+          { role: 'طراح معماری', name: 'مهندس سارا رضایی', license: 'NO: 14-31820' },
+          { role: 'طراح سازه', name: 'مهندس امیرحسین کریمی', license: 'NO: 14-28904' },
+          { role: 'ناظر هماهنگ‌کننده (سازه)', name: 'مهندس مهدی نوری', license: 'NO: 14-20411' },
+          { role: 'ناظر تأسیسات برقی و مکانیکی', name: 'مهندس نگار فرهادی', license: 'NO: 14-35190' },
+          { role: 'مجری ذی‌صلاح', name: 'شرکت سازه‌گستر خزر', license: 'GRD: 2-8841' }
+        ]
+      },
+      {
+        code: 'PRJ-1405-002',
+        name: 'مجتمع اداری-تجاری ساحل (نمونه)',
+        permitNo: '1403/90421',
+        status: 'تکمیل‌شده',
+        progress: 100,
+        floors: 7,
+        basement: 2,
+        units: 28,
+        parking: 36,
+        area: 5400,
+        usage: 'اداری - تجاری',
+        structure: 'اسکلت فلزی (قاب مهاربندی‌شده)',
+        startDate: '۱۴۰۳/۰۴/۰۱',
+        endDate: '۱۴۰۵/۰۶/۱۵',
+        plaque: '۸۰۲ / ۵ فرعی',
+        address: 'میدان مرکزی، نبش بلوار مطهری، پلاک ۶',
+        engineers: [
+          { role: 'طراح معماری', name: 'مهندس نیما شریفی', license: 'NO: 14-24109' },
+          { role: 'طراح سازه', name: 'مهندس پویا حسینی', license: 'NO: 14-19882' },
+          { role: 'ناظر سازه', name: 'مهندس لیلا محمدی', license: 'NO: 14-27714' },
+          { role: 'ناظر تأسیسات', name: 'مهندس آرش مرادی', license: 'NO: 14-33056' },
+          { role: 'مجری ذی‌صلاح', name: 'مهندس رضا اکبری (تیم اجرایی)', license: 'GRD: 1-5520' }
+        ]
+      },
+      {
+        code: 'PRJ-1405-003',
+        name: 'ویلای دوبلکس نیلوفر (نمونه)',
+        permitNo: '1405/11207',
+        status: 'مراحل ابتدایی',
+        progress: 22,
+        floors: 2,
+        basement: 0,
+        units: 1,
+        parking: 2,
+        area: 410,
+        usage: 'مسکونی ویلایی',
+        structure: 'بتنی سبک',
+        startDate: '۱۴۰۵/۰۳/۱۰',
+        endDate: '۱۴۰۶/۰۲/۲۰',
+        plaque: '۱۱۲ / ۲۹ فرعی',
+        address: 'شهرک ساحلی، کوچه نیلوفر ۴، قطعه ۱۲',
+        engineers: [
+          { role: 'طراح معماری', name: 'مهندس پرستو جعفری', license: 'NO: 14-41002' },
+          { role: 'طراح سازه', name: 'مهندس فرهاد قاسمی', license: 'NO: 14-30918' },
+          { role: 'ناظر هماهنگ‌کننده', name: 'مهندس حسین توکلی', license: 'NO: 14-22415' },
+          { role: 'مجری ذی‌صلاح', name: 'مهندس کامران احمدی', license: 'GRD: 3-1149' }
+        ]
+      }
+    ];
+
+    function loadProjects() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_PROJECTS];
+    }
+
+    function saveProjects(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    let projects = loadProjects();
+    let currentProject = projects[0];
+    let cameraStream = null;
+    let scanTimer = null;
+
+    const codeInput = document.getElementById('codeInput');
+    const resultCard = document.getElementById('resultCard');
+    const demoChips = document.getElementById('demoChips');
+    const statusMsg = document.getElementById('statusMsg');
+    const cameraBox = document.getElementById('cameraBox');
+    const cameraVideo = document.getElementById('cameraVideo');
+    const startScanBtn = document.getElementById('startScanBtn');
+    const stopScanBtn = document.getElementById('stopScanBtn');
+
+    function showStatus(text, type = 'info') {
+      statusMsg.textContent = text;
+      statusMsg.className = `status-msg ${type}`;
+    }
+
+    function clearStatus() {
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+    }
+
+    function buildBarcodeSvg(code) {
+      const bars = [];
+      let x = 8;
+      for (let i = 0; i < code.length; i++) {
+        const v = code.charCodeAt(i);
+        const widths = [
+          (v % 3) + 1,
+          ((v >> 1) % 2) + 1,
+          ((v >> 2) % 3) + 1,
+          ((v >> 3) % 2) + 1
+        ];
+        widths.forEach((w, idx) => {
+          if (idx % 2 === 0) {
+            bars.push(`<rect x="${x}" y="4" width="${w * 2}" height="40" fill="#0f172a"/>`);
+          }
+          x += w * 2 + 1;
+        });
+      }
+      const totalWidth = Math.max(180, x + 8);
+      return `<svg viewBox="0 0 ${totalWidth} 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="بارکد ${code}">${bars.join('')}<text x="${totalWidth / 2}" y="51" font-size="9" font-family="monospace" text-anchor="middle" fill="#334155">${code}</text></svg>`;
+    }
+
+    function renderChips() {
+      demoChips.innerHTML = '<span class="demo-label">کدهای آماده:</span>';
+      projects.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (currentProject && currentProject.code === p.code ? ' active' : '');
+        btn.textContent = p.code;
+        btn.addEventListener('click', () => {
+          codeInput.value = p.code;
+          lookupCode(p.code);
+        });
+        demoChips.appendChild(btn);
+      });
+    }
+
+    function renderProject(p) {
+      if (!p) {
+        resultCard.innerHTML = '<div class="empty-state">پروژه‌ای با این کد پیدا نشد. کد نمونه را امتحان کنید یا پروژه جدید ثبت کنید.</div>';
+        return;
+      }
+      const badgeClass = p.status === 'تکمیل‌شده' ? 'badge-done' : 'badge-active';
+      const engineersHtml = (p.engineers || []).map((eng) => `
+        <div class="eng-card">
+          <div>
+            <div class="eng-role">${eng.role}</div>
+            <div class="eng-name">${eng.name}</div>
+          </div>
+          <div class="eng-license">${eng.license || ''}</div>
+        </div>
+      `).join('');
+
+      resultCard.innerHTML = `
+        <div class="project-head">
+          <div>
+            <div class="project-title">${p.name}</div>
+            <span class="project-code">کد: ${p.code} · پروانه: ${p.permitNo || 'ثبت‌شده'}</span>
+          </div>
+          <span class="badge ${badgeClass}">${p.status}</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>پیشرفت فیزیکی</span>
+            <strong>${p.progress}%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${Math.min(100, Math.max(0, p.progress))}%"></div>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-item">
+            <div class="spec-label">تعداد طبقات</div>
+            <div class="spec-value">${p.floors} طبقه${p.basement > 0 ? ` + ${p.basement} زیرزمین` : ''}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">مساحت کل زیربنا</div>
+            <div class="spec-value">${Number(p.area).toLocaleString('fa-IR')} مترمربع</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">کاربری</div>
+            <div class="spec-value">${p.usage}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">نوع سازه</div>
+            <div class="spec-value">${p.structure}</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">واحد / پارکینگ</div>
+            <div class="spec-value">${p.units ?? '-'} واحد · ${p.parking ?? '-'} پارکینگ</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">تاریخ شروع / پایان</div>
+            <div class="spec-value">${p.startDate || '-'} تا ${p.endDate || '-'}</div>
+          </div>
+        </div>
+
+        <div class="section-title">مهندسین و عوامل فنی پروژه</div>
+        <div class="eng-list">${engineersHtml}</div>
+
+        <div class="address-box">
+          <strong>آدرس:</strong> ${p.address}<br/>
+          <strong>پلاک ثبتی:</strong> ${p.plaque || '—'}
+        </div>
+
+        <div class="barcode-box">${buildBarcodeSvg(p.code)}</div>
+
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="copyBtn" type="button">کپی خلاصه مشخصات</button>
+          <button class="btn btn-secondary" id="shareBtn" type="button">اشتراک‌گذاری</button>
+        </div>
+      `;
+
+      document.getElementById('copyBtn').addEventListener('click', () => copyProject(p));
+      document.getElementById('shareBtn').addEventListener('click', () => shareProject(p));
+    }
+
+    function projectSummaryText(p) {
+      const engs = (p.engineers || []).map((e) => `- ${e.role}: ${e.name}`).join('\n');
+      return `${p.name} (${p.code})\nوضعیت: ${p.status} (${p.progress}%)\nطبقات: ${p.floors} روی زمین / ${p.basement} زیرزمین\nزیربنا: ${p.area} مترمربع\nسازه: ${p.structure}\nآدرس: ${p.address}\nعوامل فنی:\n${engs}`;
+    }
+
+    async function copyProject(p) {
+      const text = projectSummaryText(p);
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus('مشخصات پروژه کپی شد.', 'success');
+      } catch (e) {
+        showStatus('امکان کپی خودکار در این مرورگر فعال نیست.', 'error');
+      }
+    }
+
+    async function shareProject(p) {
+      const text = projectSummaryText(p);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: p.name, text });
+        } catch (e) {}
+      } else {
+        copyProject(p);
+      }
+    }
+
+    function lookupCode(raw) {
+      const code = (raw || '').trim().toUpperCase();
+      if (!code) {
+        showStatus('لطفاً کد بارکد پروژه را وارد کنید.', 'error');
+        return;
+      }
+      const found = projects.find((p) => p.code.toUpperCase() === code);
+      currentProject = found || null;
+      renderChips();
+      renderProject(found);
+      if (found) {
+        showStatus(`پروژه «${found.name}» بارگذاری شد.`, 'success');
+      } else {
+        showStatus(`کد ${code} در لیست پروژه‌ها پیدا نشد.`, 'error');
+      }
+    }
+
+    async function startCameraScan() {
+      clearStatus();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showStatus('دوربین در این مرورگر در دسترس نیست. کد را دستی وارد کنید.', 'error');
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+          audio: false
+        });
+        cameraVideo.srcObject = cameraStream;
+        await cameraVideo.play();
+        cameraBox.style.display = 'block';
+        startScanBtn.style.display = 'none';
+        stopScanBtn.style.display = 'inline-flex';
+
+        if (!('BarcodeDetector' in window)) {
+          showStatus('دوربین باز شد، اما اسکنر داخلی BarcodeDetector روی این نسخه WebView پشتیبانی نمی‌شود؛ کد را دستی وارد کنید.', 'info');
+          return;
+        }
+
+        const detector = new BarcodeDetector({
+          formats: ['qr_code', 'code_128', 'code_39', 'ean_13']
+        });
+
+        showStatus('دوربین آماده است؛ بارکد را مقابل لنز نگه دارید.', 'info');
+        scanTimer = setInterval(async () => {
+          try {
+            const codes = await detector.detect(cameraVideo);
+            if (codes && codes.length > 0) {
+              const value = codes[0].rawValue;
+              codeInput.value = value;
+              stopCameraScan();
+              lookupCode(value);
+            }
+          } catch (e) {}
+        }, 350);
+      } catch (err) {
+        showStatus('دسترسی به دوربین داده نشد. لطفاً اجازه دوربین را فعال کنید یا کد را دستی وارد کنید.', 'error');
+      }
+    }
+
+    function stopCameraScan() {
+      if (scanTimer) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+      }
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      cameraVideo.srcObject = null;
+      cameraBox.style.display = 'none';
+      startScanBtn.style.display = 'inline-flex';
+      stopScanBtn.style.display = 'none';
+    }
+
+    document.getElementById('lookupBtn').addEventListener('click', () => lookupCode(codeInput.value));
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') lookupCode(codeInput.value);
+    });
+    startScanBtn.addEventListener('click', startCameraScan);
+    stopScanBtn.addEventListener('click', stopCameraScan);
+
+    // Add project modal
+    const addModal = document.getElementById('addModal');
+    document.getElementById('openAddModalBtn').addEventListener('click', () => addModal.classList.add('open'));
+    document.getElementById('closeAddModalBtn').addEventListener('click', () => addModal.classList.remove('open'));
+    addModal.addEventListener('click', (e) => {
+      if (e.target === addModal) addModal.classList.remove('open');
+    });
+
+    document.getElementById('addProjectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newProj = {
+        code: document.getElementById('fCode').value.trim().toUpperCase(),
+        name: document.getElementById('fName').value.trim(),
+        permitNo: 'ثبت محلی',
+        status: document.getElementById('fStatus').value,
+        progress: Number(document.getElementById('fProgress').value),
+        floors: Number(document.getElementById('fFloors').value),
+        basement: Number(document.getElementById('fBasement').value),
+        units: '-',
+        parking: '-',
+        area: Number(document.getElementById('fArea').value),
+        usage: document.getElementById('fUsage').value.trim(),
+        structure: document.getElementById('fStructure').value.trim(),
+        startDate: '—',
+        endDate: '—',
+        plaque: '—',
+        address: document.getElementById('fAddress').value.trim(),
+        engineers: [
+          { role: 'طراح معماری', name: document.getElementById('fArchitect').value.trim(), license: '' },
+          { role: 'ناظر هماهنگ‌کننده', name: document.getElementById('fSupervisor').value.trim(), license: '' },
+          { role: 'مجری ذی‌صلاح', name: document.getElementById('fBuilder').value.trim(), license: '' }
+        ]
+      };
+
+      const existingIdx = projects.findIndex((p) => p.code.toUpperCase() === newProj.code);
+      if (existingIdx >= 0) {
+        projects[existingIdx] = newProj;
+      } else {
+        projects.push(newProj);
+      }
+      saveProjects(projects);
+      addModal.classList.remove('open');
+      e.target.reset();
+      codeInput.value = newProj.code;
+      lookupCode(newProj.code);
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    codeInput.value = currentProject.code;
+    renderChips();
+    renderProject(currentProject);
+  </script>
+</body>
+</html>
