@@ -1,0 +1,12 @@
+{
+  "name": "شناسنامه ساختمان",
+  "short_name": "ساختمان‌بین",
+  "description": "نمایش مشخصات پروژه ساختمانی از طریق اسکن بارکد و کد پروژه",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f766e",
+  "icons": []
+}
