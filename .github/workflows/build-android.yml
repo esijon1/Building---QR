@@ -11,50 +11,50 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: دریافت فایل‌های پروژه
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: نصب Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: نصب Java 17
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: نصب وابستگی‌های Capacitor
+      - name: Install dependencies
         run: npm install
 
-      - name: ساخت پروژه اندروید و همگام‌سازی فایل‌های وب
+      - name: Add and sync Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
-      - name: افزودن دسترسی دوربین برای اسکنر بارکد
+      - name: Add Camera permission for barcode scanner
         run: |
-          python3 - << 'EOF'
+          python3 -c '
           from pathlib import Path
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           text = manifest.read_text(encoding="utf-8")
-          cam_perm = '<uses-permission android:name="android.permission.CAMERA" />'
-          cam_feat = '<uses-feature android:name="android.hardware.camera" android:required="false" />'
-          if cam_perm not in text:
-              text = text.replace("<application", f"    {cam_perm}\n    {cam_feat}\n\n    <application", 1)
+          perm = "<uses-permission android:name=\"android.permission.CAMERA\" />"
+          feat = "<uses-feature android:name=\"android.hardware.camera\" android:required=\"false\" />"
+          if perm not in text:
+              text = text.replace("<application", f"    {perm}\n    {feat}\n\n    <application", 1)
               manifest.write_text(text, encoding="utf-8")
-          EOF
+          '
 
-      - name: ساخت فایل APK (نسخه Debug)
+      - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: آپلود فایل APK برای دانلود
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: shenasnameh-sakhteman-apk
